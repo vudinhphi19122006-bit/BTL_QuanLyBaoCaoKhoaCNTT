@@ -1,7 +1,9 @@
 import java.util.Date;
 import java.util.List;
 
-public class BaoCao {
+import com.sun.org.apache.regexp.internal.recompile;
+
+public abstract class BaoCao {
 	private String maBaoCao;
 	private String tenBaoCao;
 	private String linkTapTin;
@@ -20,7 +22,47 @@ public class BaoCao {
 		this.setDiemBaoCao(diem);
 		
 	}
+	
+	public boolean themSinhVien(SinhVien sv){
+		if(sv == null){
+			return false;
+		}
+		if(this.dsSinhVien.size()>=2){
+			System.out.println("Giới hạn thành viên, tối đa 2 thành viên 1 nhóm.");
+			return false;
+		}
+		
+		for(SinhVien s: this.dsSinhVien){
+			if(s.getMaSV().equalsIgnoreCase(sv.getMaSV())){
+				System.out.println("Đã có trong nhóm>");
+				return false;
+			}
+		}
+		
+		return this.dsSinhVien.add(sv);
+	}
+	
+	public boolean xoaSinhVien(String maSV){
+		for(SinhVien s: this.dsSinhVien){
+			if(s.getMaSV().equalsIgnoreCase(maSV)){
+				return this.dsSinhVien.remove(s);
+			}
+		}
+		return false;
+	}
+	
+	public abstract double tinhDiem();
 
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	public String getTenGiangVienHD() {
 		return tenGiangVienHD;
 	}
@@ -36,7 +78,7 @@ public class BaoCao {
 	public void setDsSinhVien(List<SinhVien> dsSinhVien) {
 		if(dsSinhVien == null || dsSinhVien.size() >2) {
 			throw new IllegalArgumentException(
-					"Mỗi báo cáo chỉ có tối đa 2 sinh viên!!");
+					"Má»—i bÃ¡o cÃ¡o chá»‰ cÃ³ tá»‘i Ä‘a 2 sinh viÃªn!!");
 		}
 		this.dsSinhVien = dsSinhVien;
 	}
